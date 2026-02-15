@@ -1,0 +1,36 @@
+# Build
+build/
+cmake-build-*/
+out/
+
+# IDE
+.idea/
+.vscode/
+*.xcodeproj/
+*.xcworkspace/
+*.suo
+*.user
+*.sln
+*.vcxproj*
+
+# JUCE
+JuceLibraryCode/
+Builds/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# ONNX models (large binaries)
+resources/models/*.onnx
+!resources/models/.gitkeep
+
+# Compiled
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dylib
+*.dll
+*.exe
