@@ -1,7 +1,7 @@
 #include "adaptive_engine/GlueCompressor.h"
 #include <cmath>
 
-namespace ase {
+namespace ave {
 
 GlueCompressor::GlueCompressor() = default;
 
@@ -63,8 +63,8 @@ void GlueCompressor::process(juce::AudioBuffer<float>& buffer)
         if (overDb > 0.0f)
             grDb = overDb * (1.0f - 1.0f / ratio_);
 
-        // Limit gain reduction for mix bus safety
-        grDb = std::min(grDb, 3.0f);
+        // Limit gain reduction for vibe bus safety
+        grDb = std::min(grDb, kMaxVibeBusGR);
 
         float gain = juce::Decibels::decibelsToGain(-grDb);
 
@@ -77,4 +77,4 @@ void GlueCompressor::process(juce::AudioBuffer<float>& buffer)
     gainReductionDb_ = maxGR;
 }
 
-} // namespace ase
+} // namespace ave

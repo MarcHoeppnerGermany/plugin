@@ -2,7 +2,7 @@
 #include <cmath>
 #include <numeric>
 
-namespace ase {
+namespace ave {
 
 FeatureExtractor::FeatureExtractor() = default;
 
@@ -207,4 +207,4 @@ void FeatureExtractor::computeHarmonicFeatures(const float* monoData, int numSam
     features_.highPartialEnergy = features_.energyPresence + features_.energyAir;
 }
 
-} // namespace ase
+} // namespace ave

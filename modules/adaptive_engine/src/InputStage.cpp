@@ -1,7 +1,7 @@
 #include "adaptive_engine/InputStage.h"
 #include <cmath>
 
-namespace ase {
+namespace ave {
 
 InputStage::InputStage() = default;
 
@@ -58,4 +58,4 @@ float InputStage::softClip(float x)
     return std::tanh(x);
 }
 
-} // namespace ase
+} // namespace ave

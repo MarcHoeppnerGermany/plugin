@@ -1,14 +1,18 @@
 add_library(adaptive_engine STATIC
     src/InputStage.cpp
     src/FeatureExtractor.cpp
-    src/SectionDetector.cpp
-    src/StyleController.cpp
+    src/DramaturgyAnalyzer.cpp
+    src/EmotionalStateEngine.cpp
     src/ParameterMorpher.cpp
     src/AutoGain.cpp
     src/SaturationProcessor.cpp
     src/GlueCompressor.cpp
     src/TiltEQ.cpp
     src/StereoProcessor.cpp
+    src/DynamicEQ.cpp
+    src/TransientShaper.cpp
+    src/UpwardCompressor.cpp
+    src/MicroModulation.cpp
     src/MLInference.cpp
 )
 
@@ -26,6 +30,6 @@ target_link_libraries(adaptive_engine
         juce::juce_recommended_warning_flags
 )
 
-if(ASE_ENABLE_ONNX)
+if(AVE_ENABLE_ONNX)
     target_link_libraries(adaptive_engine PUBLIC OnnxRuntime::OnnxRuntime)
 endif()

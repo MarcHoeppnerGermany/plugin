@@ -3,7 +3,7 @@
 #include <juce_dsp/juce_dsp.h>
 #include "Common.h"
 
-namespace ase {
+namespace ave {
 
 /// Tilt EQ + two broad shelves for tonal shaping.
 class TiltEQ
@@ -39,4 +39,4 @@ private:
     void updateCoefficients();
 };
 
-} // namespace ase
+} // namespace ave

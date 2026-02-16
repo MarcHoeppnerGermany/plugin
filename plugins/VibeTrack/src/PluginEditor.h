@@ -4,12 +4,12 @@
 #include <juce_gui_extra/juce_gui_extra.h>
 #include "PluginProcessor.h"
 
-class ASETrackEditor : public juce::AudioProcessorEditor,
-                        private juce::Timer
+class AVEVibeTrackEditor : public juce::AudioProcessorEditor,
+                            private juce::Timer
 {
 public:
-    explicit ASETrackEditor(ASETrackProcessor& processor);
-    ~ASETrackEditor() override;
+    explicit AVEVibeTrackEditor(AVEVibeTrackProcessor& processor);
+    ~AVEVibeTrackEditor() override;
 
     void paint(juce::Graphics& g) override;
     void resized() override;
@@ -17,13 +17,12 @@ public:
 private:
     void timerCallback() override;
 
-    ASETrackProcessor& processor_;
-
+    AVEVibeTrackProcessor& processor_;
     std::unique_ptr<juce::Drawable> background_;
 
-    juce::Slider     intensitySlider_;
-    juce::Slider     mixSlider_;
-    juce::ComboBox   styleSelector_;
+    juce::Slider       intensitySlider_;
+    juce::Slider       mixSlider_;
+    juce::ComboBox     styleSelector_;
     juce::ToggleButton autoGainToggle_{ "Auto Gain" };
 
     std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment>   intensityAttach_;
@@ -33,5 +32,5 @@ private:
 
     float outputLevelDb_ = -100.0f;
 
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(ASETrackEditor)
+    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(AVEVibeTrackEditor)
 };

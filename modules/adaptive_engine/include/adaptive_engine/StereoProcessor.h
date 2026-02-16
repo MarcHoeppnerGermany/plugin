@@ -3,7 +3,7 @@
 #include <juce_dsp/juce_dsp.h>
 #include "Common.h"
 
-namespace ase {
+namespace ave {
 
 /// Stereo processing: low-band mono, width control, correlation guard.
 class StereoProcessor
@@ -34,4 +34,4 @@ private:
     std::array<Filter, 2> monoLPF_;  // Crossover for mono-bass
 };
 
-} // namespace ase
+} // namespace ave

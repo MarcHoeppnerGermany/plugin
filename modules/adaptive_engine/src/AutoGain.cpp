@@ -1,7 +1,7 @@
 #include "adaptive_engine/AutoGain.h"
 #include <cmath>
 
-namespace ase {
+namespace ave {
 
 AutoGain::AutoGain() = default;
 
@@ -66,4 +66,4 @@ void AutoGain::process(juce::AudioBuffer<float>& buffer)
     }
 }
 
-} // namespace ase
+} // namespace ave

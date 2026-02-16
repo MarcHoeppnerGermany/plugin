@@ -3,7 +3,7 @@
 #include <juce_dsp/juce_dsp.h>
 #include "Common.h"
 
-namespace ase {
+namespace ave {
 
 /// Oversampled saturation with multiple models.
 class SaturationProcessor
@@ -29,7 +29,7 @@ private:
     float  drive_      = 0.0f;
     int    model_      = 0;
     float  evenOdd_    = 0.5f;
-    float  maxTHD_     = kMaxMixBusTHD;
+    float  maxTHD_     = kMaxVibeBusTHD;
 
     // 4x oversampling
     juce::dsp::Oversampling<float> oversampling_ { 2, 2,
@@ -41,4 +41,4 @@ private:
     static float waveshapeTube(float x, float drive);
 };
 
-} // namespace ase
+} // namespace ave

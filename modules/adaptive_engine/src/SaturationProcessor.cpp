@@ -1,7 +1,7 @@
 #include "adaptive_engine/SaturationProcessor.h"
 #include <cmath>
 
-namespace ase {
+namespace ave {
 
 SaturationProcessor::SaturationProcessor() = default;
 
@@ -127,4 +127,4 @@ float SaturationProcessor::measureTHD(double sampleRate)
     return (fundamental > 1e-10f) ? std::sqrt(harmonicSumSq) / fundamental : 0.0f;
 }
 
-} // namespace ase
+} // namespace ave

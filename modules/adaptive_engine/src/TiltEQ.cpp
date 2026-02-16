@@ -1,6 +1,6 @@
 #include "adaptive_engine/TiltEQ.h"
 
-namespace ase {
+namespace ave {
 
 TiltEQ::TiltEQ() = default;
 
@@ -80,4 +80,4 @@ void TiltEQ::updateCoefficients()
     for (auto& f : highShelf_)*f.coefficients = *highCoefs;
 }
 
-} // namespace ase
+} // namespace ave

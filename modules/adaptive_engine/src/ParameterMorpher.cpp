@@ -1,7 +1,7 @@
 #include "adaptive_engine/ParameterMorpher.h"
 #include <cmath>
 
-namespace ase {
+namespace ave {
 
 ParameterMorpher::ParameterMorpher() = default;
 
@@ -46,9 +46,13 @@ void ParameterMorpher::advance(int numSamples)
 
     smoothParam(current_.transientAttack,  target_.transientAttack,  MorphSpeed::Medium, numSamples);
     smoothParam(current_.transientSustain, target_.transientSustain, MorphSpeed::Medium, numSamples);
-    smoothParam(current_.microChorusDepth, target_.microChorusDepth, MorphSpeed::Slow,   numSamples);
-    smoothParam(current_.ambience,         target_.ambience,         MorphSpeed::Slow,   numSamples);
+    smoothParam(current_.upwardCompAmount, target_.upwardCompAmount, MorphSpeed::Medium, numSamples);
+    smoothParam(current_.microModDepth,    target_.microModDepth,    MorphSpeed::Slow,   numSamples);
     smoothParam(current_.mixBlend,         target_.mixBlend,         MorphSpeed::Medium, numSamples);
+
+    smoothParam(current_.dynEqLowGainDb,  target_.dynEqLowGainDb,  MorphSpeed::Medium, numSamples);
+    smoothParam(current_.dynEqMidGainDb,  target_.dynEqMidGainDb,  MorphSpeed::Medium, numSamples);
+    smoothParam(current_.dynEqHighGainDb, target_.dynEqHighGainDb, MorphSpeed::Medium, numSamples);
 
     current_.satModel = target_.satModel;
 }
@@ -60,4 +64,4 @@ void ParameterMorpher::smoothParam(float& current, float target, MorphSpeed spee
         current += (target - current) * alpha;
 }
 
-} // namespace ase
+} // namespace ave

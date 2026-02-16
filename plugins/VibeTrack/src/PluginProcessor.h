@@ -4,19 +4,22 @@
 #include "adaptive_engine/Common.h"
 #include "adaptive_engine/InputStage.h"
 #include "adaptive_engine/FeatureExtractor.h"
-#include "adaptive_engine/StyleController.h"
+#include "adaptive_engine/EmotionalStateEngine.h"
 #include "adaptive_engine/ParameterMorpher.h"
-#include "adaptive_engine/TiltEQ.h"
+#include "adaptive_engine/DynamicEQ.h"
+#include "adaptive_engine/TransientShaper.h"
+#include "adaptive_engine/UpwardCompressor.h"
 #include "adaptive_engine/SaturationProcessor.h"
+#include "adaptive_engine/MicroModulation.h"
 #include "adaptive_engine/StereoProcessor.h"
 #include "adaptive_engine/AutoGain.h"
 #include "adaptive_engine/MLInference.h"
 
-class ASETrackProcessor : public juce::AudioProcessor
+class AVEVibeTrackProcessor : public juce::AudioProcessor
 {
 public:
-    ASETrackProcessor();
-    ~ASETrackProcessor() override;
+    AVEVibeTrackProcessor();
+    ~AVEVibeTrackProcessor() override;
 
     void prepareToPlay(double sampleRate, int samplesPerBlock) override;
     void releaseResources() override;
@@ -25,7 +28,7 @@ public:
     juce::AudioProcessorEditor* createEditor() override;
     bool hasEditor() const override { return true; }
 
-    const juce::String getName() const override { return "ASE Track"; }
+    const juce::String getName() const override { return "Vibe Track"; }
     bool acceptsMidi() const override  { return false; }
     bool producesMidi() const override { return false; }
     double getTailLengthSeconds() const override { return 0.0; }
@@ -46,21 +49,23 @@ private:
     juce::AudioProcessorValueTreeState apvts_;
     juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout();
 
-    // Engine modules (no SectionDetector — track version)
-    ase::InputStage          inputStage_;
-    ase::FeatureExtractor    featureExtractor_;
-    ase::StyleController     styleController_;
-    ase::ParameterMorpher    morpher_;
-    ase::TiltEQ              tiltEQ_;
-    ase::SaturationProcessor saturation_;
-    ase::StereoProcessor     stereoProc_;
-    ase::AutoGain            autoGain_;
-    ase::MLInference         mlInference_;
+    ave::InputStage            inputStage_;
+    ave::FeatureExtractor      featureExtractor_;
+    ave::EmotionalStateEngine  emotionalEngine_;
+    ave::ParameterMorpher      morpher_;
+    ave::DynamicEQ             dynamicEQ_;
+    ave::TransientShaper       transientShaper_;
+    ave::UpwardCompressor      upwardComp_;
+    ave::SaturationProcessor   saturation_;
+    ave::MicroModulation       microMod_;
+    ave::StereoProcessor       stereoProc_;
+    ave::AutoGain              autoGain_;
+    ave::MLInference           mlInference_;
 
-    // Dry buffer for wet/dry mix
     juce::AudioBuffer<float> dryBuffer_;
-
     float outputLevelDb_ = -100.0f;
 
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(ASETrackProcessor)
+    static ave::EmotionalProfile getProfileForStyle(int styleIndex);
+
+    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(AVEVibeTrackProcessor)
 };

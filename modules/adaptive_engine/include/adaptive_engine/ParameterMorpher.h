@@ -2,7 +2,7 @@
 
 #include "Common.h"
 
-namespace ase {
+namespace ave {
 
 /// Smoothly interpolates all DSP parameters. No jumps allowed.
 class ParameterMorpher
@@ -32,4 +32,4 @@ private:
     void smoothParam(float& current, float target, MorphSpeed speed, int numSamples);
 };
 
-} // namespace ase
+} // namespace ave

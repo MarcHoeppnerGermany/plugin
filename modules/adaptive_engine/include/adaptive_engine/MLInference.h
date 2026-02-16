@@ -4,7 +4,7 @@
 #include <memory>
 #include <string>
 
-namespace ase {
+namespace ave {
 
 /// Optional ML inference via ONNX Runtime.
 /// Predicts parameter offsets from a feature vector.
@@ -33,4 +33,4 @@ private:
     std::unique_ptr<Impl> impl_;
 };
 
-} // namespace ase
+} // namespace ave

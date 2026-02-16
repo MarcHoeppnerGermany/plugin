@@ -1,10 +1,10 @@
-juce_add_plugin(ASE_Track
-    PRODUCT_NAME              "ASE Track"
-    COMPANY_NAME              "AdaptiveStyleEngine"
-    BUNDLE_ID                 "com.ase.track"
-    PLUGIN_MANUFACTURER_CODE  ASET
-    PLUGIN_CODE               AsTr
-    FORMATS                   VST3 AU
+juce_add_plugin(AVE_VibeTrack
+    PRODUCT_NAME              "Vibe Track"
+    COMPANY_NAME              "AdaptiveVibeEngine"
+    BUNDLE_ID                 "com.ave.vibetrack"
+    PLUGIN_MANUFACTURER_CODE  AVET
+    PLUGIN_CODE               AvVt
+    FORMATS                   VST3 AU AAX
     IS_SYNTH                  FALSE
     NEEDS_MIDI_INPUT          FALSE
     NEEDS_MIDI_OUTPUT         FALSE
@@ -12,18 +12,18 @@ juce_add_plugin(ASE_Track
     COPY_PLUGIN_AFTER_BUILD   TRUE
 )
 
-target_sources(ASE_Track
+target_sources(AVE_VibeTrack
     PRIVATE
         src/PluginProcessor.cpp
         src/PluginEditor.cpp
 )
 
-target_include_directories(ASE_Track
+target_include_directories(AVE_VibeTrack
     PRIVATE
         ${CMAKE_CURRENT_SOURCE_DIR}/src
 )
 
-target_link_libraries(ASE_Track
+target_link_libraries(AVE_VibeTrack
     PRIVATE
         adaptive_engine
         juce::juce_audio_utils
@@ -34,8 +34,8 @@ target_link_libraries(ASE_Track
         juce::juce_recommended_warning_flags
 )
 
-juce_add_binary_data(ASE_Track_Assets
+juce_add_binary_data(AVE_VibeTrack_Assets
     SOURCES
         assets/ui_background.svg
 )
-target_link_libraries(ASE_Track PRIVATE ASE_Track_Assets)
+target_link_libraries(AVE_VibeTrack PRIVATE AVE_VibeTrack_Assets)

@@ -3,7 +3,7 @@
 #include <juce_dsp/juce_dsp.h>
 #include "Common.h"
 
-namespace ase {
+namespace ave {
 
 /// Handles input trim, true-peak detection, and optional soft-clip safety.
 class InputStage
@@ -30,4 +30,4 @@ private:
     static float softClip(float x);
 };
 
-} // namespace ase
+} // namespace ave

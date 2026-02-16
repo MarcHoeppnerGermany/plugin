@@ -38,11 +38,11 @@
   <!-- Title -->
   <text x="30" y="33" font-family="system-ui, -apple-system, sans-serif"
         font-size="16" font-weight="700" fill="#FFF7ED" letter-spacing="2">
-    ASE
+    AVE
   </text>
   <text x="70" y="33" font-family="system-ui, -apple-system, sans-serif"
         font-size="16" font-weight="400" fill="#A8896B" letter-spacing="1">
-    TRACK
+    VIBE TRACK
   </text>
 
   <!-- Version badge -->
@@ -111,5 +111,5 @@
   <!-- Footer -->
   <line x1="0" y1="548" x2="460" y2="548" stroke="#44311E" stroke-width="0.5" stroke-opacity="0.3"/>
   <text x="230" y="555" font-family="system-ui, sans-serif" font-size="8"
-        fill="#44311E" text-anchor="middle">ADAPTIVE STYLE ENGINE</text>
+        fill="#44311E" text-anchor="middle">ADAPTIVE VIBE ENGINE</text>
 </svg>

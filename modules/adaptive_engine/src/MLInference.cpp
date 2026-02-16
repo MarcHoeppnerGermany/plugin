@@ -1,18 +1,18 @@
 #include "adaptive_engine/MLInference.h"
 
-#if ASE_ENABLE_ONNX
+#if AVE_ENABLE_ONNX
 #include <onnxruntime_cxx_api.h>
 #endif
 
-namespace ase {
+namespace ave {
 
 // ============================================================================
 // PIMPL
 // ============================================================================
 struct MLInference::Impl
 {
-#if ASE_ENABLE_ONNX
-    Ort::Env             env { ORT_LOGGING_LEVEL_WARNING, "ASE" };
+#if AVE_ENABLE_ONNX
+    Ort::Env             env { ORT_LOGGING_LEVEL_WARNING, "AVE" };
     Ort::SessionOptions  sessionOptions;
     std::unique_ptr<Ort::Session> session;
     bool                 ready = false;
@@ -26,7 +26,7 @@ MLInference::~MLInference() = default;
 
 bool MLInference::loadModel(const std::string& modelPath)
 {
-#if ASE_ENABLE_ONNX
+#if AVE_ENABLE_ONNX
     try
     {
         impl_->sessionOptions.SetIntraOpNumThreads(1);
@@ -55,7 +55,7 @@ ParameterVector MLInference::predict(const FeatureVector& features) const
 {
     ParameterVector offsets;
 
-#if ASE_ENABLE_ONNX
+#if AVE_ENABLE_ONNX
     if (!impl_->ready) return offsets;
 
     // Pack feature vector into float array
@@ -113,10 +113,10 @@ ParameterVector MLInference::predict(const FeatureVector& features) const
 
 void MLInference::unload()
 {
-#if ASE_ENABLE_ONNX
+#if AVE_ENABLE_ONNX
     impl_->session.reset();
     impl_->ready = false;
 #endif
 }
 
-} // namespace ase
+} // namespace ave

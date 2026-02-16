@@ -3,7 +3,7 @@
 #include <juce_dsp/juce_dsp.h>
 #include "Common.h"
 
-namespace ase {
+namespace ave {
 
 /// RMS-based glue compressor for subtle bus compression.
 class GlueCompressor
@@ -36,4 +36,4 @@ private:
     float  releaseCoeff_    = 0.0f;
 };
 
-} // namespace ase
+} // namespace ave

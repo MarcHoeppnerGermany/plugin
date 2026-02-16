@@ -3,7 +3,7 @@
 #include <juce_dsp/juce_dsp.h>
 #include "Common.h"
 
-namespace ase {
+namespace ave {
 
 /// Realtime feature extraction: spectral, dynamics, stereo, harmonic.
 class FeatureExtractor
@@ -50,4 +50,4 @@ private:
     void computeHarmonicFeatures(const float* monoData, int numSamples);
 };
 
-} // namespace ase
+} // namespace ave

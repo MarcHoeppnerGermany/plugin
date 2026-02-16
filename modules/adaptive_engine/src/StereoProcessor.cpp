@@ -1,7 +1,7 @@
 #include "adaptive_engine/StereoProcessor.h"
 #include <cmath>
 
-namespace ase {
+namespace ave {
 
 StereoProcessor::StereoProcessor() = default;
 
@@ -74,4 +74,4 @@ void StereoProcessor::process(juce::AudioBuffer<float>& buffer)
     }
 }
 
-} // namespace ase
+} // namespace ave

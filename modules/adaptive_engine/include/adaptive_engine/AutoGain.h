@@ -3,7 +3,7 @@
 #include <juce_dsp/juce_dsp.h>
 #include "Common.h"
 
-namespace ase {
+namespace ave {
 
 /// Loudness-matched auto gain compensation.
 class AutoGain
@@ -29,4 +29,4 @@ private:
     float  smoothCoeff_ = 0.0f;
 };
 
-} // namespace ase
+} // namespace ave
